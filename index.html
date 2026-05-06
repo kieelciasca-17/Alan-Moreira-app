@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diário Terapêutico — Alan Moreira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #1a2622;
+    --paper: #f4ede1;
+    --paper-2: #ebe1cf;
+    --moss: #2d4a3e;
+    --moss-deep: #1f3329;
+    --terracotta: #c2643c;
+    --ochre: #d4a44a;
+    --sage: #8aa195;
+    --rust: #a04823;
+    --line: #2d4a3e22;
+    --shadow: 0 1px 0 #1a262208, 0 8px 24px -12px #1a262218;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, #d4a44a18 0%, transparent 35%),
+      radial-gradient(circle at 92% 88%, #2d4a3e18 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+  /* Header */
+  header.top {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 50;
+  }
+  .brand { display: flex; flex-direction: column; }
+  .kicker {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 4px;
+  }
+  .brand h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand h1 span { font-style: normal; font-weight: 400; }
+  .pill {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: var(--moss);
+    color: var(--paper);
+    padding: 6px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+/* Tabs */
+nav.tabs {
+display: flex;
+border-bottom: 1px solid var(–line);
+overflow-x: auto;
+scrollbar-width: none;
+background: var(–paper);
+position: sticky;
+top: 89px;
+z-index: 40;
+}
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs button {
+flex: 1;
+min-width: max-content;
+background: none;
+border: none;
+padding: 14px 18px;
+font-family: ‘Geist’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+color: var(–ink);
+opacity: 0.5;
+cursor: pointer;
+border-bottom: 2px solid transparent;
+transition: all 0.2s ease;
+white-space: nowrap;
+}
+nav.tabs button.active {
+opacity: 1;
+border-bottom-color: var(–terracotta);
+}
+nav.tabs button:hover { opacity: 0.85; }
+
+/* Main */
+main { padding: 20px 18px 80px; max-width: 720px; margin: 0 auto; }
+section.tab-pane { display: none; animation: fade 0.4s ease; }
+section.tab-pane.active { display: block; }
+@keyframes fade {
+from { opacity: 0; transform: translateY(6px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section header */
+.section-head {
+margin-bottom: 18px;
+padding-bottom: 14px;
+border-bottom: 1px dashed var(–line);
+}
+.section-head .tag {
+font-family: ‘Geist Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–terracotta);
+margin-bottom: 6px;
+}
+.section-head h2 {
+font-family: ‘Fraunces’, serif;
+font-size: 28px;
+font-weight: 500;
+line-height: 1.05;
+letter-spacing: -0.015em;
+}
+.section-head h2 em {
+font-style: italic;
+color: var(–moss);
+}
+.section-head p {
+margin-top: 8px;
+font-size: 13.5px;
+color: var(–ink);
+opacity: 0.7;
+}
+
+/* Cards */
+.card {
+background: var(–paper-2);
+border: 1px solid var(–line);
+border-radius: 14px;
+padding: 18px;
+margin-bottom: 14px;
+box-shadow: var(–shadow);
+}
+.card-title {
+font-family: ‘Fraunces’, serif;
+font-size: 17px;
+font-weight: 500;
+margin-bottom: 4px;
+letter-spacing: -0.005em;
+}
+.card-title em { font-style: italic; color: var(–moss); }
+.card-sub {
+font-family: ‘Geist Mono’, monospace;
+font-size: 10.5px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–ink);
+opacity: 0.55;
+margin-bottom: 14px;
+}
+
+/* Form fields */
+label {
+display: block;
+font-family: ‘Geist Mono’, monospace;
+font-size: 10.5px;
+text-transform: uppercase;
+letter-spacing: 0.12em;
+color: var(–moss-deep);
+margin-bottom: 8px;
+margin-top: 14px;
+}
+label:first-child { margin-top: 0; }
+input[type=“date”], input[type=“text”], input[type=“number”], select, textarea {
+width: 100%;
+background: var(–paper);
+border: 1px solid var(–line);
+border-radius: 8px;
+padding: 11px 12px;
+font-family: ‘Geist’, sans-serif;
+font-size: 14px;
+color: var(–ink);
+transition: border-color 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: var(–moss);
+}
+textarea { min-height: 70px; resize: vertical; }
+
+/* EVA scale */
+.eva-wrap { margin-top: 8px; }
+.eva-display {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+margin-bottom: 10px;
+}
+.eva-num {
+font-family: ‘Fraunces’, serif;
+font-weight: 600;
+font-size: 56px;
+line-height: 1;
+letter-spacing: -0.03em;
+}
+.eva-label {
+font-family: ‘Geist Mono’, monospace;
+font-size: 11px;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+text-align: right;
+max-width: 50%;
+}
+input[type=“range”] {
+width: 100%;
+-webkit-appearance: none;
+appearance: none;
+height: 6px;
+border-radius: 100px;
+background: linear-gradient(to right, #8aa195 0%, #d4a44a 50%, #a04823 100%);
+outline: none;
+}
+input[type=“range”]::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 24px;
+height: 24px;
+border-radius: 50%;
+background: var(–paper);
+border: 3px solid var(–moss-deep);
+cursor: pointer;
+box-shadow: 0 2px 6px #1a262232;
+}
+input[type=“range”]::-moz-range-thumb {
+width: 22px;
+height: 22px;
+border-radius: 50%;
+background: var(–paper);
+border: 3px solid var(–moss-deep);
+cursor: pointer;
+}
+.eva-ticks {
+display: flex;
+justify-content: space-between;
+margin-top: 6px;
+font-family: ‘Geist Mono’, monospace;
+font-size: 10px;
+color: var(–ink);
+opacity: 0.5;
+}
+
+/* Mobility checks */
+.mob-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.mob-item {
+display: flex;
+align-items: center;
+gap: 12px;
+background: var(–paper);
+border: 1px solid var(–line);
+border-radius: 10px;
+padding: 10px 12px;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+.mob-item:hover { border-color: var(–moss); }
+.mob-item.checked {
+background: var(–moss);
+border-color: var(–moss);
+color: var(–paper);
+}
+.mob-item .num {
+font-family: ‘Fraunces’, serif;
+font-style: italic;
+font-size: 18px;
+font-weight: 500;
+width: 24px;
+color: var(–terracotta);
+flex-shrink: 0;
+}
+.mob-item.checked .num { color: var(–ochre); }
+.mob-item .name { flex: 1; font-size: 13.5px; line-height: 1.3; }
+.mob-item .check {
+width: 22px;
+height: 22px;
+border-radius: 6px;
+border: 1.5px solid var(–moss);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+.mob-item.checked .check { background: var(–ochre); border-color: var(–ochre); }
+.mob-item.checked .check::after {
+content: “✓”;
+color: var(–moss-deep);
+font-weight: 700;
+font-size: 14px;
+}
+
+/* Exercise / pain block */
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.toggle-group { display: flex; gap: 8px; margin-top: 8px; }
+.toggle-group button {
+flex: 1;
+background: var(–paper);
+border: 1px solid var(–line);
+border-radius: 8px;
+padding: 10px;
+font-family: ‘Geist’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+color: var(–ink);
+cursor: pointer;
+transition: all 0.15s ease;
+}
+.toggle-group button.active.yes {
+background: var(–rust);
+color: var(–paper);
+border-color: var(–rust);
+}
+.toggle-group button.active.no {
+background: var(–moss);
+color: var(–paper);
+border-color: var(–moss);
+}
+
+/* Save button */
+.save-btn {
+width: 100%;
+background: var(–moss-deep);
+color: var(–paper);
+border: none;
+border-radius: 12px;
+padding: 16px;
+font-family: ‘Fraunces’, serif;
+font-size: 17px;
+font-weight: 500;
+font-style: italic;
+margin-top: 8px;
+cursor: pointer;
+letter-spacing: 0.005em;
+transition: all 0.2s ease;
+position: relative;
+overflow: hidden;
+}
+.save-btn::before {
+content: “”;
+position: absolute;
+inset: 1px;
+border-radius: 11px;
+border: 1px solid #ffffff15;
+pointer-events: none;
+}
+.save-btn:hover { background: var(–ink); transform: translateY(-1px); }
+.save-btn:active { transform: translateY(0); }
+.save-btn.success { background: var(–moss); }
+
+/* History list */
+.history-empty {
+text-align: center;
+padding: 40px 20px;
+color: var(–ink);
+opacity: 0.5;
+}
+.history-empty .big {
+font-family: ‘Fraunces’, serif;
+font-style: italic;
+font-size: 22px;
+margin-bottom: 6px;
+}
+.entry {
+background: var(–paper-2);
+border: 1px solid var(–line);
+border-radius: 12px;
+padding: 14px 16px;
+margin-bottom: 10px;
+position: relative;
+}
+.entry-head {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+margin-bottom: 8px;
+}
+.entry-date {
+font-family: ‘Fraunces’, serif;
+font-size: 16px;
+font-weight: 500;
+letter-spacing: -0.005em;
+}
+.entry-eva {
+font-family: ‘Geist Mono’, monospace;
+font-size: 11px;
+background: var(–moss-deep);
+color: var(–paper);
+padding: 4px 8px;
+border-radius: 100px;
+letter-spacing: 0.05em;
+}
+.entry-eva.high { background: var(–rust); }
+.entry-eva.mid { background: var(–ochre); color: var(–moss-deep); }
+.entry-meta {
+font-family: ‘Geist Mono’, monospace;
+font-size: 11px;
+color: var(–ink);
+opacity: 0.65;
+line-height: 1.6;
+}
+.entry-meta strong {
+color: var(–moss-deep);
+font-weight: 500;
+}
+.delete-btn {
+position: absolute;
+top: 12px;
+right: 12px;
+background: transparent;
+border: none;
+color: var(–ink);
+opacity: 0.3;
+cursor: pointer;
+font-size: 18px;
+line-height: 1;
+transition: opacity 0.15s;
+}
+.delete-btn:hover { opacity: 1; color: var(–rust); }
+
+/* Stats */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+margin-bottom: 18px;
+}
+.stat-card {
+background: var(–paper-2);
+border: 1px solid var(–line);
+border-radius: 12px;
+padding: 14px;
+}
+.stat-card .label {
+font-family: ‘Geist Mono’, monospace;
+font-size: 9.5px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–moss);
+margin-bottom: 6px;
+}
+.stat-card .val {
+font-family: ‘Fraunces’, serif;
+font-size: 32px;
+font-weight: 500;
+line-height: 1;
+letter-spacing: -0.02em;
+}
+.stat-card .val em { font-style: italic; color: var(–terracotta); }
+.stat-card .sub {
+font-family: ‘Geist Mono’, monospace;
+font-size: 10px;
+color: var(–ink);
+opacity: 0.5;
+margin-top: 4px;
+}
+
+.chart-card {
+background: var(–paper-2);
+border: 1px solid var(–line);
+border-radius: 14px;
+padding: 16px;
+margin-bottom: 14px;
+}
+.chart-card h3 {
+font-family: ‘Fraunces’, serif;
+font-size: 16px;
+font-weight: 500;
+margin-bottom: 4px;
+}
+.chart-card h3 em { font-style: italic; color: var(–moss); }
+.chart-card .desc {
+font-family: ‘Geist Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–ink);
+opacity: 0.5;
+margin-bottom: 12px;
+}
+.chart-wrap { position: relative; height: 220px; }
+
+/* Feedback */
+.feedback {
+background: linear-gradient(135deg, var(–moss-deep), var(–moss));
+color: var(–paper);
+padding: 20px 18px;
+border-radius: 14px;
+margin-bottom: 14px;
+position: relative;
+overflow: hidden;
+}
+.feedback::before {
+content: “”;
+position: absolute;
+top: -40px; right: -40px;
+width: 140px; height: 140px;
+background: radial-gradient(circle, #d4a44a30, transparent 70%);
+border-radius: 50%;
+}
+.feedback .label {
+font-family: ‘Geist Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–ochre);
+margin-bottom: 8px;
+}
+.feedback .msg {
+font-family: ‘Fraunces’, serif;
+font-size: 19px;
+font-weight: 500;
+line-height: 1.3;
+letter-spacing: -0.01em;
+position: relative;
+}
+.feedback .msg em { font-style: italic; }
+
+/* Mobilities reference */
+.mob-ref {
+background: var(–paper-2);
+border: 1px solid var(–line);
+border-radius: 12px;
+margin-bottom: 10px;
+overflow: hidden;
+}
+.mob-ref-head {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 16px;
+}
+.mob-ref .num {
+font-family: ‘Fraunces’, serif;
+font-style: italic;
+font-size: 38px;
+font-weight: 500;
+line-height: 0.9;
+color: var(–terracotta);
+width: 40px;
+flex-shrink: 0;
+}
+.mob-ref .name {
+font-family: ‘Fraunces’, serif;
+font-size: 16px;
+font-weight: 500;
+line-height: 1.2;
+letter-spacing: -0.005em;
+flex: 1;
+}
+
+/* Export */
+.export-area {
+display: flex;
+gap: 8px;
+margin-top: 10px;
+flex-wrap: wrap;
+}
+.export-btn {
+flex: 1;
+min-width: 120px;
+background: var(–paper);
+border: 1px solid var(–moss);
+color: var(–moss-deep);
+border-radius: 10px;
+padding: 11px;
+font-family: ‘Geist’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.15s;
+}
+.export-btn:hover { background: var(–moss); color: var(–paper); }
+.export-btn.danger { border-color: var(–rust); color: var(–rust); }
+.export-btn.danger:hover { background: var(–rust); color: var(–paper); border-color: var(–rust); }
+
+/* Toast */
+.toast {
+position: fixed;
+bottom: 24px;
+left: 50%;
+transform: translateX(-50%) translateY(20px);
+background: var(–moss-deep);
+color: var(–paper);
+padding: 12px 20px;
+border-radius: 100px;
+font-size: 13px;
+font-family: ‘Geist’, sans-serif;
+box-shadow: 0 12px 32px -8px #1a262240;
+opacity: 0;
+transition: all 0.3s ease;
+z-index: 200;
+pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="kicker">Diário Terapêutico · 30 dias</span>
+    <h1><span>Alan</span> Moreira</h1>
+  </div>
+  <div class="pill" id="streakPill">— / 30</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="registro">Registro</button>
+  <button class="tab-btn" data-tab="historico">Histórico</button>
+  <button class="tab-btn" data-tab="graficos">Gráficos</button>
+  <button class="tab-btn" data-tab="mobilidades">Mobilidades</button>
+</nav>
+
+<main>
+
+<!-- ========= TAB: REGISTRO ========= -->
+
+<section class="tab-pane active" id="registro">
+  <div class="section-head">
+    <div class="tag">Hoje</div>
+    <h2>Como foi <em>seu dia</em>?</h2>
+    <p>Preencha cada bloco abaixo. Os dados ficam salvos neste dispositivo.</p>
+  </div>
+
+  <div class="card">
+    <label>Data do registro</label>
+    <input type="date" id="data" />
+  </div>
+
+  <!-- EVA -->
+
+  <div class="card">
+    <div class="card-title">Escala <em>EVA</em> de dor</div>
+    <div class="card-sub">Dor geral do dia · 0 a 10</div>
+    <div class="eva-wrap">
+      <div class="eva-display">
+        <div class="eva-num" id="evaNum">0</div>
+        <div class="eva-label" id="evaLabel">Sem dor</div>
+      </div>
+      <input type="range" id="eva" min="0" max="10" value="0" step="1" />
+      <div class="eva-ticks">
+        <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobilidades -->
+
+  <div class="card">
+    <div class="card-title">Mobilidades <em>realizadas</em></div>
+    <div class="card-sub">Toque para marcar as que executou hoje</div>
+    <div class="mob-list" id="mobList"></div>
+  </div>
+
+  <!-- Exercício -->
+
+  <div class="card">
+    <div class="card-title">Sessão de <em>exercício</em></div>
+    <div class="card-sub">Treino do dia · presença de dor · volume</div>
+
+```
+<label>Treinou hoje?</label>
+<div class="toggle-group" id="trainedGroup">
+  <button class="trained-btn no active" data-val="yes">Sim, treinei</button>
+  <button class="trained-btn" data-val="no">Não treinei</button>
+</div>
+
+<div id="trainBlock">
+  <label>Sentiu dor durante o exercício?</label>
+  <div class="toggle-group" id="painGroup">
+    <button class="pain-btn no active" data-val="no">Sem dor</button>
+    <button class="pain-btn" data-val="yes">Tive dor</button>
+  </div>
+
+  <div id="painDetails" style="display:none;">
+    <label>Localização da dor</label>
+    <input type="text" id="painLocation" placeholder="Ex: ombro direito, escápula, lombar..." />
+
+    <label>Intensidade da dor (0–10)</label>
+    <div class="eva-wrap">
+      <div class="eva-display">
+        <div class="eva-num" id="painNum" style="font-size:42px;">0</div>
+        <div class="eva-label" id="painLabel">Sem dor</div>
+      </div>
+      <input type="range" id="painIntensity" min="0" max="10" value="0" step="1" />
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div>
+      <label>Volume — séries</label>
+      <input type="number" id="series" min="0" placeholder="0" />
+    </div>
+    <div>
+      <label>Volume — reps total</label>
+      <input type="number" id="reps" min="0" placeholder="0" />
+    </div>
+  </div>
+
+  <label>Observações (opcional)</label>
+  <textarea id="notes" placeholder="Como você se sentiu? Algo que queira lembrar..."></textarea>
+</div>
+```
+
+  </div>
+
+<button class="save-btn" id="saveBtn">Salvar registro do dia</button>
+
+</section>
+
+<!-- ========= TAB: HISTÓRICO ========= -->
+
+<section class="tab-pane" id="historico">
+  <div class="section-head">
+    <div class="tag">Linha do tempo</div>
+    <h2>Seu <em>histórico</em></h2>
+    <p>Todos os registros salvos, do mais recente ao mais antigo.</p>
+  </div>
+  <div id="historyList"></div>
+  <div class="card" style="margin-top:18px;">
+    <div class="card-title">Backup & dados</div>
+    <div class="card-sub">Exporte para enviar ao terapeuta</div>
+    <div class="export-area">
+      <button class="export-btn" id="exportJson">Exportar JSON</button>
+      <button class="export-btn" id="exportCsv">Exportar CSV</button>
+      <button class="export-btn danger" id="clearAll">Apagar tudo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TAB: GRÁFICOS ========= -->
+
+<section class="tab-pane" id="graficos">
+  <div class="section-head">
+    <div class="tag">Quantificação diária</div>
+    <h2>Sua <em>evolução</em></h2>
+    <p>Gráficos atualizados a cada novo registro.</p>
+  </div>
+
+  <div id="feedbackBox"></div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Dias preenchidos</div>
+      <div class="val"><span id="statDays">0</span><em>/30</em></div>
+      <div class="sub">aderência ao protocolo</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">EVA média</div>
+      <div class="val" id="statEva">—</div>
+      <div class="sub">média geral de dor</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Treinos sem dor</div>
+      <div class="val" id="statNoPain">—</div>
+      <div class="sub">sessões livres de dor</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Volume total</div>
+      <div class="val" id="statVol">—</div>
+      <div class="sub">repetições somadas</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h3>Dor <em>EVA</em> ao longo do tempo</h3>
+    <div class="desc">0 = sem dor · 10 = dor máxima</div>
+    <div class="chart-wrap"><canvas id="chartEva"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>Volume de <em>treino</em></h3>
+    <div class="desc">repetições totais por sessão</div>
+    <div class="chart-wrap"><canvas id="chartVol"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>Mobilidades <em>realizadas</em></h3>
+    <div class="desc">frequência de cada exercício no período</div>
+    <div class="chart-wrap"><canvas id="chartMob"></canvas></div>
+  </div>
+</section>
+
+<!-- ========= TAB: MOBILIDADES (referência) ========= -->
+
+<section class="tab-pane" id="mobilidades">
+  <div class="section-head">
+    <div class="tag">Lista de protocolo</div>
+    <h2>Suas <em>6 mobilidades</em></h2>
+    <p>Referência rápida dos exercícios prescritos.</p>
+  </div>
+  <div id="mobReference"></div>
+</section>
+
+</main>
+
+<div class="toast" id="toast">Registro salvo</div>
+
+<script>
+const MOBILITIES = [
+  "Exercício Rotação Lateral com miniband",
+  "Exercício W – Y – T em decúbito ventral",
+  "Exercício Abdução do braço na parede",
+  "Exercício Prancha + mobilidade escapular",
+  "Mobilidade de adução do braço",
+  "Mobilidade Rotação lateral e medial na parede"
+];
+const STORAGE_KEY = "alan_moreira_diary_v1";
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+const todayISO = () => {
+  const d = new Date();
+  const tz = d.getTimezoneOffset();
+  return new Date(d.getTime() - tz * 60000).toISOString().slice(0, 10);
+};
+const fmtDate = (iso) => {
+  const [y, m, d] = iso.split("-");
+  const months = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  return `${parseInt(d,10)} ${months[parseInt(m,10)-1]} ${y.slice(2)}`;
+};
+const evaText = (v) => {
+  v = +v;
+  if (v === 0) return "Sem dor";
+  if (v <= 2) return "Dor leve";
+  if (v <= 4) return "Dor leve a moderada";
+  if (v <= 6) return "Dor moderada";
+  if (v <= 8) return "Dor intensa";
+  return "Dor máxima";
+};
+const showToast = (msg) => {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+};
+
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function saveEntries(arr) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+// ---------- tabs ----------
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $(btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "graficos") renderCharts();
+    if (btn.dataset.tab === "historico") renderHistory();
+  });
+});
+
+// ---------- registro form ----------
+$("data").value = todayISO();
+
+// EVA slider
+const evaInput = $("eva");
+evaInput.addEventListener("input", () => {
+  $("evaNum").textContent = evaInput.value;
+  $("evaLabel").textContent = evaText(evaInput.value);
+});
+
+// Pain slider
+const painSlider = $("painIntensity");
+painSlider.addEventListener("input", () => {
+  $("painNum").textContent = painSlider.value;
+  $("painLabel").textContent = evaText(painSlider.value);
+});
+
+// Mobility list (in form)
+const mobList = $("mobList");
+MOBILITIES.forEach((m, i) => {
+  const div = document.createElement("div");
+  div.className = "mob-item";
+  div.dataset.idx = i;
+  div.innerHTML = `<span class="num">${i+1}</span><span class="name">${m}</span><span class="check"></span>`;
+  div.addEventListener("click", () => div.classList.toggle("checked"));
+  mobList.appendChild(div);
+});
+
+// Trained toggle
+let trained = true;
+document.querySelectorAll(".trained-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".trained-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    trained = b.dataset.val === "yes";
+    $("trainBlock").style.display = trained ? "block" : "none";
+  });
+});
+
+// Pain toggle
+let hasPain = false;
+document.querySelectorAll(".pain-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".pain-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    hasPain = b.dataset.val === "yes";
+    $("painDetails").style.display = hasPain ? "block" : "none";
+  });
+});
+
+// Save
+$("saveBtn").addEventListener("click", () => {
+  const date = $("data").value;
+  if (!date) { showToast("Informe a data"); return; }
+
+  const checkedMobs = [...document.querySelectorAll(".mob-item.checked")].map(el => +el.dataset.idx);
+
+  const entry = {
+    date,
+    eva: +evaInput.value,
+    mobilities: checkedMobs,
+    trained,
+    pain: trained ? hasPain : false,
+    painLocation: trained && hasPain ? $("painLocation").value.trim() : "",
+    painIntensity: trained && hasPain ? +painSlider.value : 0,
+    series: trained ? (+$("series").value || 0) : 0,
+    reps: trained ? (+$("reps").value || 0) : 0,
+    notes: $("notes").value.trim(),
+    savedAt: Date.now()
+  };
+
+  let entries = loadEntries();
+  entries = entries.filter(e => e.date !== date);
+  entries.push(entry);
+  entries.sort((a,b) => a.date.localeCompare(b.date));
+  saveEntries(entries);
+
+  const btn = $("saveBtn");
+  btn.classList.add("success");
+  btn.textContent = "✓ Salvo com sucesso";
+  setTimeout(() => {
+    btn.classList.remove("success");
+    btn.textContent = "Salvar registro do dia";
+  }, 1800);
+
+  showToast("Registro salvo neste dispositivo");
+  updateStreak();
+});
+
+// ---------- streak / pill ----------
+function updateStreak() {
+  const entries = loadEntries();
+  $("streakPill").textContent = `${entries.length} / 30`;
+}
+
+// ---------- HISTÓRICO ----------
+function renderHistory() {
+  const entries = loadEntries().slice().reverse();
+  const wrap = $("historyList");
+  if (!entries.length) {
+    wrap.innerHTML = `<div class="history-empty">
+      <div class="big">Nenhum registro ainda</div>
+      <div>Vá até "Registro" e salve seu primeiro dia.</div>
+    </div>`;
+    return;
+  }
+  wrap.innerHTML = entries.map(e => {
+    const evaCls = e.eva >= 7 ? "high" : e.eva >= 4 ? "mid" : "";
+    const mobNames = e.mobilities.map(i => i+1).join(", ") || "—";
+    const trainTxt = !e.trained ? "Não treinou" :
+      e.pain ? `Treinou · dor ${e.painIntensity}/10${e.painLocation ? " ("+e.painLocation+")" : ""}` :
+      "Treinou sem dor";
+    const volTxt = e.trained && (e.series || e.reps)
+      ? `${e.series||0} séries · ${e.reps||0} reps` : "—";
+    return `
+      <div class="entry">
+        <button class="delete-btn" onclick="deleteEntry('${e.date}')" title="Remover">×</button>
+        <div class="entry-head">
+          <div class="entry-date">${fmtDate(e.date)}</div>
+          <div class="entry-eva ${evaCls}">EVA ${e.eva}</div>
+        </div>
+        <div class="entry-meta">
+          <div><strong>Sessão:</strong> ${trainTxt}</div>
+          <div><strong>Volume:</strong> ${volTxt}</div>
+          <div><strong>Mobilidades:</strong> ${mobNames}</div>
+          ${e.notes ? `<div><strong>Notas:</strong> ${e.notes}</div>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+}
+window.deleteEntry = function(date) {
+  if (!confirm("Remover registro de " + fmtDate(date) + "?")) return;
+  let entries = loadEntries().filter(e => e.date !== date);
+  saveEntries(entries);
+  renderHistory();
+  updateStreak();
+};
+
+// ---------- EXPORTS ----------
+function download(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+$("exportJson").addEventListener("click", () => {
+  download("alan-moreira-diario.json", JSON.stringify(loadEntries(), null, 2), "application/json");
+});
+$("exportCsv").addEventListener("click", () => {
+  const entries = loadEntries();
+  const headers = ["data","eva","treinou","dor","intensidade_dor","local_dor","series","reps","mobilidades","notas"];
+  const rows = entries.map(e => [
+    e.date, e.eva,
+    e.trained ? "sim" : "nao",
+    e.pain ? "sim" : "nao",
+    e.painIntensity, e.painLocation,
+    e.series, e.reps,
+    e.mobilities.map(i => i+1).join("|"),
+    (e.notes||"").replace(/\n/g, " ").replace(/"/g,'""')
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(c => `"${c}"`).join(",")).join("\n");
+  download("alan-moreira-diario.csv", csv, "text/csv");
+});
+$("clearAll").addEventListener("click", () => {
+  if (!confirm("Apagar TODOS os registros? Essa ação não pode ser desfeita.")) return;
+  saveEntries([]);
+  renderHistory();
+  updateStreak();
+  showToast("Todos os dados apagados");
+});
+
+// ---------- CHARTS ----------
+let chartEva, chartVol, chartMob;
+function renderCharts() {
+  const entries = loadEntries();
+  // Stats
+  $("statDays").textContent = entries.length;
+  if (!entries.length) {
+    $("statEva").textContent = "—";
+    $("statNoPain").textContent = "—";
+    $("statVol").textContent = "—";
+    $("feedbackBox").innerHTML = `
+      <div class="feedback">
+        <div class="label">Mensagem</div>
+        <div class="msg"><em>Comece com seu primeiro registro.</em> O caminho terapêutico se constrói dia a dia.</div>
+      </div>`;
+  } else {
+    const avgEva = (entries.reduce((s,e) => s+e.eva, 0) / entries.length).toFixed(1);
+    const trained = entries.filter(e => e.trained);
+    const noPain = trained.filter(e => !e.pain).length;
+    const totalVol = entries.reduce((s,e) => s + (e.reps||0), 0);
+    $("statEva").innerHTML = `${avgEva}<em>/10</em>`;
+    $("statNoPain").innerHTML = `${noPain}<em>/${trained.length||0}</em>`;
+    $("statVol").textContent = totalVol;
+    $("feedbackBox").innerHTML = generateFeedback(entries, avgEva, noPain, trained.length);
+  }
+
+  drawEva(entries);
+  drawVol(entries);
+  drawMob(entries);
+}
+
+function generateFeedback(entries, avgEva, noPain, totalTrained) {
+  let msg = "";
+  if (entries.length < 3) {
+    msg = "Continue registrando — em poucos dias os padrões começam a aparecer.";
+  } else {
+    const recent = entries.slice(-7);
+    const older = entries.slice(0, -7);
+    if (older.length >= 3) {
+      const recentAvg = recent.reduce((s,e)=>s+e.eva,0)/recent.length;
+      const olderAvg = older.reduce((s,e)=>s+e.eva,0)/older.length;
+      const delta = olderAvg - recentAvg;
+      if (delta > 1) msg = `Sua dor caiu <em>${delta.toFixed(1)} pontos</em> nos últimos dias. Está no caminho certo.`;
+      else if (delta < -1) msg = `Houve um aumento de dor recente. Vale conversar com seu terapeuta sobre a carga.`;
+      else if (avgEva < 3) msg = `Dor média baixa (${avgEva}/10). <em>Excelente controle</em> nos últimos dias.`;
+      else if (avgEva > 6) msg = `Dor ainda elevada (${avgEva}/10). Continue registrando para mapear gatilhos.`;
+      else msg = `Sua dor está <em>estável</em> em torno de ${avgEva}/10. Constância no registro está pagando.`;
+    } else if (avgEva < 3) {
+      msg = `Dor baixa logo de início — <em>ótimo sinal</em> para a fase inicial.`;
+    } else {
+      msg = `Está construindo um histórico sólido. Próximos dias trarão padrões mais claros.`;
+    }
+    if (totalTrained && (noPain/totalTrained) >= 0.7) {
+      msg += ` ${noPain} de ${totalTrained} sessões sem dor.`;
+    }
+  }
+  return `
+    <div class="feedback">
+      <div class="label">Feedback do período</div>
+      <div class="msg">${msg}</div>
+    </div>`;
+}
+
+const chartFont = { family: "'Geist', sans-serif", size: 11 };
+const chartColors = {
+  ink: "#1a2622", moss: "#2d4a3e", terra: "#c2643c", ochre: "#d4a44a", sage: "#8aa195"
+};
+
+function drawEva(entries) {
+  if (chartEva) chartEva.destroy();
+  const ctx = $("chartEva");
+  chartEva = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: entries.map(e => fmtDate(e.date)),
+      datasets: [{
+        label: "EVA",
+        data: entries.map(e => e.eva),
+        borderColor: chartColors.terra,
+        backgroundColor: "rgba(194, 100, 60, 0.12)",
+        fill: true,
+        tension: 0.3,
+        pointBackgroundColor: chartColors.moss,
+        pointBorderColor: "#f4ede1",
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 0, max: 10, ticks: { stepSize: 2, font: chartFont, color: chartColors.ink }, grid: { color: "#1a262215" } },
+        x: { ticks: { font: chartFont, color: chartColors.ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 7 }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function drawVol(entries) {
+  if (chartVol) chartVol.destroy();
+  const ctx = $("chartVol");
+  chartVol = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: entries.map(e => fmtDate(e.date)),
+      datasets: [{
+        label: "Reps",
+        data: entries.map(e => e.reps || 0),
+        backgroundColor: entries.map(e => e.pain ? chartColors.terra : chartColors.moss),
+        borderRadius: 4,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            afterLabel: (ctx) => {
+              const e = entries[ctx.dataIndex];
+              return e.pain ? "Com dor durante o exercício" : "Sem dor";
+            }
+          }
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { font: chartFont, color: chartColors.ink }, grid: { color: "#1a262215" } },
+        x: { ticks: { font: chartFont, color: chartColors.ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 7 }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function drawMob(entries) {
+  if (chartMob) chartMob.destroy();
+  const counts = MOBILITIES.map((_, i) => entries.filter(e => e.mobilities.includes(i)).length);
+  const ctx = $("chartMob");
+  chartMob = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: MOBILITIES.map((_, i) => `${i+1}`),
+      datasets: [{
+        data: counts,
+        backgroundColor: [chartColors.moss, chartColors.terra, chartColors.ochre, chartColors.sage, chartColors.moss, chartColors.terra],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => MOBILITIES[+items[0].label - 1]
+          }
+        }
+      },
+      scales: {
+        x: { beginAtZero: true, ticks: { stepSize: 1, font: chartFont, color: chartColors.ink }, grid: { color: "#1a262215" } },
+        y: { ticks: { font: { ...chartFont, weight: "500" }, color: chartColors.ink }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ---------- MOBILITIES REFERENCE ----------
+const mobRefWrap = $("mobReference");
+mobRefWrap.innerHTML = MOBILITIES.map((m, i) => `
+  <div class="mob-ref">
+    <div class="mob-ref-head">
+      <div class="num">${String(i+1).padStart(2,"0")}</div>
+      <div class="name">${m}</div>
+    </div>
+  </div>
+`).join("");
+
+// ---------- INIT ----------
+updateStreak();
+</script>
+
+</body>
+</html>
